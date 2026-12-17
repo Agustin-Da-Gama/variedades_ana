@@ -300,9 +300,25 @@ export function createTunnelScene(canvas, { reducedMotion = false } = {}) {
     };
   });
 
-  function getPortraitTargetY() {
+  function getCoverDistance(index) {
+    const item = featuredItems[index];
+    if (!item) return 4;
+    const tanHalf = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+    if (isPortrait) {
+      const distW = item.w / (0.88 * 2 * tanHalf * viewportAspect);
+      const distH = item.h / (0.46 * 2 * tanHalf);
+      return Math.max(distW, distH);
+    }
+    const distH = item.h / (2 * tanHalf);
+    const distW = item.w / (2 * tanHalf * viewportAspect);
+    return 0.94 * Math.min(distH, distW);
+  }
+
+  function getPortraitTargetY(index) {
     if (!isPortrait) return 0;
-    return Math.min(0.82, Math.max(0.42, 0.42 / Math.max(0.45, viewportAspect)));
+    const dist = getCoverDistance(index);
+    const visibleHalfH = dist * Math.tan(THREE.MathUtils.degToRad(fov / 2));
+    return visibleHalfH * 0.24;
   }
 
   function positionFeatured(item) {
@@ -314,7 +330,7 @@ export function createTunnelScene(canvas, { reducedMotion = false } = {}) {
     const wallRotY = -Math.cos(item.data.angle) * 0.32;
 
     const t = smoothstep(0, 1, item.puxar);
-    const targetY = getPortraitTargetY();
+    const targetY = getPortraitTargetY(item.idx);
 
     item.mesh.position.set(
       THREE.MathUtils.lerp(wallX, 0, t),
@@ -329,20 +345,6 @@ export function createTunnelScene(canvas, { reducedMotion = false } = {}) {
   }
 
   featuredItems.forEach(positionFeatured);
-
-  function getCoverDistance(index) {
-    const item = featuredItems[index];
-    if (!item) return 4;
-    const tanHalf = Math.tan(THREE.MathUtils.degToRad(fov / 2));
-    if (isPortrait) {
-      const distW = item.w / (0.9 * 2 * tanHalf * viewportAspect);
-      const distH = item.h / (0.64 * 2 * tanHalf);
-      return Math.max(distW, distH);
-    }
-    const distH = item.h / (2 * tanHalf);
-    const distW = item.w / (2 * tanHalf * viewportAspect);
-    return 0.94 * Math.min(distH, distW);
-  }
 
   renderer.compile(scene, camera);
 

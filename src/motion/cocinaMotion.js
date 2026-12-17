@@ -60,14 +60,15 @@ export function initCocinaMotion({ reducedMotion = false } = {}) {
       const path = threads[i];
       if (!endInfo || !note || !bullet || !path) continue;
 
-      const anchorRect = endInfo.el.getBoundingClientRect();
+      const clipEl = endInfo.el.parentElement || endInfo.el;
+      const anchorRect = clipEl.getBoundingClientRect();
       const rawTop = anchorRect.top - spreadRect.top + anchorRect.height * 0.34;
       const prevTop = i > 0 ? parseFloat(notes[i - 1].style.top || '0') + 36 : 0;
       const topOffset = Math.max(rawTop, prevTop);
       note.style.top = `${topOffset}px`;
 
       const bulletRect = bullet.getBoundingClientRect();
-      const x1 = anchorRect.right - spreadRect.left + 14;
+      const x1 = anchorRect.right - spreadRect.left + 18;
       const y1 = anchorRect.top - spreadRect.top + anchorRect.height * 0.54;
       const x2 = bulletRect.left - spreadRect.left - 8;
       const y2 = bulletRect.top - spreadRect.top + bulletRect.height * 0.5;
@@ -93,7 +94,10 @@ export function initCocinaMotion({ reducedMotion = false } = {}) {
   layoutThreads();
   window.addEventListener('resize', layoutThreads);
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(layoutThreads);
+    document.fonts.ready.then(() => {
+      requestAnimationFrame(layoutThreads);
+      setTimeout(layoutThreads, 180);
+    });
   }
 
   if (reducedMotion) return;

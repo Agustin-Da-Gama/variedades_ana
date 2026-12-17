@@ -109,19 +109,20 @@ export function initTunnelTimeline(sceneApi, { reducedMotion = false } = {}) {
       tl.fromTo(
         items,
         {
-          y: reducedMotion ? 0 : 24,
+          y: reducedMotion ? 0 : 20,
           autoAlpha: 0
         },
         {
           y: 0,
           autoAlpha: 1,
-          duration: 0.45,
-          stagger: reducedMotion ? 0 : 0.06,
+          duration: 0.38,
+          stagger: reducedMotion ? 0 : 0.04,
           ease: 'power2.out'
-        }
+        },
+        '-=0.35'
       );
 
-      tl.to({}, { duration: 1.0 });
+      tl.to({}, { duration: 1.15 });
 
       tl.to(items, {
         y: reducedMotion ? 0 : -16,

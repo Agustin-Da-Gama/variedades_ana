@@ -15,14 +15,14 @@ const MANIFESTO_TOKENS = [
   { type: 'text', text: 'freezer:' },
   {
     type: 'photo',
-    src: '/fotos/hero-empanaditas.webp',
+    src: '/fotos/wall/hero-empanaditas.webp',
     alt: 'Empanaditas doradas',
     sr: 'empanaditas'
   },
   { type: 'text', text: 'doradas,' },
   {
     type: 'photo',
-    src: '/fotos/producto-noquis.webp',
+    src: '/fotos/wall/producto-noquis.webp',
     alt: 'Ñoquis artesanales',
     sr: 'ñoquis'
   },
@@ -54,7 +54,7 @@ export function renderCocina() {
         <span class="cocina-word-clip">
           <span class="cocina-word">
             <span class="cocina-inline-photo">
-              <img src="${tok.src}" alt="${tok.alt}" loading="lazy" decoding="async">
+              <img src="${tok.src}" alt="${tok.alt}" decoding="async">
             </span>
             <span class="sr-only">${tok.sr}</span>
           </span>

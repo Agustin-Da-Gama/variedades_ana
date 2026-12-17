@@ -1,15 +1,16 @@
 .metodo-section {
   position: relative;
   height: 100svh;
-  min-height: 480px;
-  padding: clamp(58px, 7.5vh, 92px) 0 clamp(24px, 4vh, 44px);
+  min-height: 440px;
+  padding: clamp(54px, 7vh, 92px) 0 clamp(20px, 3.6vh, 44px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   overflow: hidden;
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
+  touch-action: pan-y;
 }
 
 .metodo-header {
@@ -161,7 +162,7 @@
 @media (max-width: 768px) {
   .metodo-frame {
     height: auto;
-    width: min(68vw, 40svh);
+    width: min(64vw, 37svh);
   }
 
   .metodo-steps {
@@ -187,13 +188,42 @@
   }
 }
 
-@media (max-height: 560px) {
+@media (max-height: 540px) {
+  .metodo-section {
+    min-height: 0;
+    padding: 50px 0 14px;
+    gap: 8px;
+  }
+
+  .metodo-title {
+    font-size: clamp(22px, 5vh, 32px);
+  }
+
   .metodo-frame {
-    height: min(44svh, 270px);
+    height: min(44svh, 240px);
     width: auto;
   }
 
+  .metodo-ruler-track {
+    margin-bottom: 8px;
+  }
+
+  .metodo-steps {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 4px;
+  }
+
+  .metodo-step {
+    font-size: 11px;
+    padding-top: 6px;
+  }
+
+  .metodo-step::before {
+    top: -9px;
+  }
+
   .metodo-caption {
-    min-height: 1.5em;
+    min-height: 1.4em;
+    font-size: 12.5px;
   }
 }
