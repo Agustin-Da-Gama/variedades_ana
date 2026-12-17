@@ -1,0 +1,26 @@
+:root {
+  /* Paleta editorial gastronómica de Variedades Caseras */
+  --bg: #F7F3EC;
+  --bg-rgb: 247, 243, 236;
+  --surface: #EDE4D3;
+  --ink: #3B2A20;
+  --ink-rgb: 59, 42, 32;
+  --muted: #6B5A4E;
+  --rule: #DECDB8;
+  --pill: #FFFFFF;
+
+  /* Acentos (un detalle por sección) */
+  --accent: #B5562F;       /* Terracota: filas activas del índice */
+  --accent-green: #2F4A3A; /* Verde monte: trazo de armado en el método */
+  --paper: #F7F5F0;
+
+  /* Tipografías */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Espaciado y geometría */
+  --gutter: clamp(20px, 4vw, 56px);
+  --nav-pad: clamp(16px, 2.5vw, 32px);
+  --radius-pill: 9999px;
+  --radius-sm: 6px;
+}

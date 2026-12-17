@@ -1,0 +1,199 @@
+.metodo-section {
+  position: relative;
+  height: 100svh;
+  min-height: 480px;
+  padding: clamp(58px, 7.5vh, 92px) 0 clamp(24px, 4vh, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.metodo-header {
+  padding: 0 var(--gutter);
+  flex-shrink: 0;
+}
+
+.metodo-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.3vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.metodo-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.metodo-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: max-content;
+  padding: 0 var(--gutter);
+  will-change: transform;
+}
+
+.metodo-frame {
+  height: min(56svh, 540px);
+  width: auto;
+  aspect-ratio: 3 / 4;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--paper);
+  border-right: 1px solid rgba(var(--ink-rgb), 0.08);
+  transition: opacity 0.35s ease;
+  opacity: 0.72;
+}
+
+.metodo-frame:first-child {
+  border-left: 1px solid rgba(var(--ink-rgb), 0.08);
+}
+
+.metodo-frame.is-active {
+  opacity: 1;
+}
+
+.metodo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.metodo-frame--svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+}
+
+.metodo-frame--svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.metodo-ruler-wrap {
+  padding: 0 var(--gutter);
+  flex-shrink: 0;
+}
+
+.metodo-ruler-track {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
+  margin-bottom: 14px;
+}
+
+.metodo-ruler-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.metodo-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.metodo-step {
+  position: relative;
+  padding-top: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.metodo-step::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 1px;
+  height: 8px;
+  background: var(--rule);
+  transition: height 0.25s ease, background-color 0.25s ease;
+}
+
+.metodo-step:last-child {
+  text-align: right;
+}
+
+.metodo-step:last-child::before {
+  left: auto;
+  right: 0;
+}
+
+.metodo-step.is-active {
+  color: var(--ink);
+}
+
+.metodo-step.is-active::before {
+  height: 14px;
+  background: var(--ink);
+}
+
+.metodo-caption {
+  font-size: clamp(13.5px, 1.15vw, 17px);
+  color: var(--ink);
+  min-height: 2.4em;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .metodo-frame {
+    height: auto;
+    width: min(68vw, 40svh);
+  }
+
+  .metodo-steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 6px;
+  }
+
+  .metodo-step {
+    font-size: 12px;
+  }
+
+  .metodo-step:nth-child(2n) {
+    text-align: right;
+  }
+
+  .metodo-step:nth-child(2n)::before {
+    left: auto;
+    right: 0;
+  }
+
+  .metodo-step:nth-child(n + 3)::before {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .metodo-frame {
+    height: min(44svh, 270px);
+    width: auto;
+  }
+
+  .metodo-caption {
+    min-height: 1.5em;
+  }
+}

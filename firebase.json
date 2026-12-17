@@ -2,25 +2,11 @@
   "hosting": [
     {
       "site": "paginas-b6e4d",
-      "public": ".",
+      "public": "dist",
       "ignore": [
         "firebase.json",
         "**/.*",
-        "**/.*/**",
-        ".agent/**",
-        ".git/**",
-        ".firebase/**",
-        "**/node_modules/**",
-        "README.md",
-        "imagenes/**",
-        "assets/favicon.*",
-        "assets/logo.svg",
-        "assets/logo-oficial-transparent.png",
-        "assets/fotos/nosotros-cocina-original.jpg",
-        "assets/fotos/galeria-empanaditas-*",
-        "assets/fotos/galeria-noquis-*",
-        "assets/fotos/galeria-vareniques-*",
-        "assets/fotos/galeria-milanesas-*"
+        "**/node_modules/**"
       ],
       "headers": [
         {
@@ -33,9 +19,15 @@
           ]
         },
         {
-          "source": "**/*.@(css|js|jpg|jpeg|png|webp|ico|svg)",
+          "source": "/assets/**",
           "headers": [
             { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+          ]
+        },
+        {
+          "source": "**/*.@(webp|png|ico|svg)",
+          "headers": [
+            { "key": "Cache-Control", "value": "public, max-age=604800" }
           ]
         },
         {
@@ -54,25 +46,11 @@
     },
     {
       "site": "variedadescaseras",
-      "public": ".",
+      "public": "dist",
       "ignore": [
         "firebase.json",
         "**/.*",
-        "**/.*/**",
-        ".agent/**",
-        ".git/**",
-        ".firebase/**",
-        "**/node_modules/**",
-        "README.md",
-        "imagenes/**",
-        "assets/favicon.*",
-        "assets/logo.svg",
-        "assets/logo-oficial-transparent.png",
-        "assets/fotos/nosotros-cocina-original.jpg",
-        "assets/fotos/galeria-empanaditas-*",
-        "assets/fotos/galeria-noquis-*",
-        "assets/fotos/galeria-vareniques-*",
-        "assets/fotos/galeria-milanesas-*"
+        "**/node_modules/**"
       ],
       "headers": [
         {
@@ -85,9 +63,15 @@
           ]
         },
         {
-          "source": "**/*.@(css|js|jpg|jpeg|png|webp|ico|svg)",
+          "source": "/assets/**",
           "headers": [
             { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+          ]
+        },
+        {
+          "source": "**/*.@(webp|png|ico|svg)",
+          "headers": [
+            { "key": "Cache-Control", "value": "public, max-age=604800" }
           ]
         },
         {
